@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<title>Overall Champion | GARUDAFEST Season 01</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --navy:#071321;
+    --navy2:#0c1c2e;
+    --navy3:#142940;
+    --gold:#d6ad62;
+    --gold2:#f0d49a;
+    --white:#f6f3ec;
+    --muted:#9ba9b8;
+    --line:rgba(255,255,255,.13);
+    --display:'Barlow Condensed',sans-serif;
+    --body:'DM Sans',sans-serif;
+    --serif:'Playfair Display',serif;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:var(--navy);
+    color:var(--white);
+    font-family:var(--body);
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.container{
+    width:min(1120px,90%);
+    margin:auto;
+}
+
+/* NAVIGATION */
+
+.navbar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:10;
+    border-bottom:1px solid var(--line);
+}
+
+.nav-inner{
+    min-height:85px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+}
+
+.brand strong{
+    display:block;
+    font-family:var(--display);
+    font-size:23px;
+    letter-spacing:2px;
+}
+
+.brand span{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    letter-spacing:1.5px;
+}
+
+.back-link{
+    padding:12px 17px;
+    border:1px solid rgba(214,173,98,.5);
+    color:var(--gold);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    transition:.3s;
+}
+
+.back-link:hover{
+    color:var(--navy);
+    background:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    min-height:750px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    padding:130px 0 90px;
+    background:
+        linear-gradient(0deg,#071321 0%,rgba(7,19,33,.88) 45%,rgba(7,19,33,.78) 100%),
+        url("images/garudafest/champion-bg.jpg") center/cover no-repeat;
+}
+
+.hero:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at center,rgba(214,173,98,.14),transparent 55%);
+}
+
+.hero:after{
+    content:"";
+    position:absolute;
+    inset:20px;
+    border:1px solid rgba(214,173,98,.12);
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    width:100%;
+}
+
+.eyebrow{
+    color:var(--gold);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+
+.hero-trophy{
+    font-size:85px;
+    margin:35px 0 22px;
+    filter:drop-shadow(0 8px 25px rgba(214,173,98,.3));
+}
+
+.hero h1{
+    font-family:var(--display);
+    font-size:clamp(75px,13vw,145px);
+    font-weight:900;
+    line-height:.8;
+    letter-spacing:-2px;
+    margin-top:25px;
+}
+
+.hero h1 span{
+    display:block;
+    color:var(--gold);
+}
+
+.hero-subtitle{
+    color:var(--gold2);
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:19px;
+    margin-top:28px;
+}
+
+.hero-description{
+    max-width:570px;
+    margin:20px auto 0;
+    color:#b7c3cf;
+    font-size:12px;
+    line-height:2;
+}
+
+.hero-season{
+    display:inline-block;
+    margin-top:35px;
+    padding:12px 20px;
+    border:1px solid rgba(214,173,98,.55);
+    color:var(--gold2);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+/* WINNER */
+
+.winner-section{
+    position:relative;
+    padding:90px 0 110px;
+    background:
+        radial-gradient(circle at 50% 25%,rgba(214,173,98,.09),transparent 45%),
+        var(--navy);
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-heading .eyebrow{
+    margin-bottom:17px;
+}
+
+.section-heading h2{
+    font-family:var(--display);
+    font-size:clamp(45px,7vw,75px);
+    font-weight:900;
+    line-height:.9;
+}
+
+.section-heading h2 span{
+    color:var(--gold);
+}
+
+.winner-card{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+    padding:18px;
+    border:1px solid rgba(214,173,98,.55);
+    background:linear-gradient(145deg,#142940,#081624);
+    box-shadow:0 25px 80px rgba(0,0,0,.3);
+}
+
+.winner-photo{
+    position:relative;
+    width:100%;
+    height:470px;
+    overflow:hidden;
+    background:
+        linear-gradient(rgba(7,19,33,.2),rgba(7,19,33,.2)),
+        #142940;
+}
+
+.winner-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo-placeholder{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:12px;
+    color:var(--gold);
+    text-align:center;
+    background:linear-gradient(135deg,#10243a,#071321);
+}
+
+.photo-placeholder strong{
+    font-family:var(--display);
+    font-size:30px;
+    letter-spacing:2px;
+}
+
+.photo-placeholder span{
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.winner-info{
+    text-align:center;
+    padding:45px 20px 35px;
+}
+
+.winner-label{
+    color:var(--gold);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+
+.winner-info h3{
+    font-family:var(--display);
+    font-size:clamp(55px,9vw,95px);
+    font-weight:900;
+    line-height:.9;
+    margin-top:17px;
+}
+
+.winner-info h3 span{
+    display:block;
+    color:var(--gold);
+}
+
+.winner-divider{
+    width:70px;
+    height:2px;
+    background:var(--gold);
+    margin:27px auto;
+}
+
+.school-name{
+    font-family:var(--display);
+    font-size:clamp(27px,5vw,45px);
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.school-caption{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.winner-seal{
+    display:inline-block;
+    margin-top:28px;
+    padding:11px 18px;
+    border:1px solid rgba(214,173,98,.5);
+    color:var(--gold2);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+/* MESSAGE */
+
+.message-section{
+    padding:85px 0;
+    background:#0c1c2e;
+    border-block:1px solid var(--line);
+}
+
+.message-content{
+    max-width:750px;
+    margin:auto;
+    text-align:center;
+}
+
+.message-content .quote{
+    color:var(--gold);
+    font-family:var(--serif);
+    font-size:65px;
+    line-height:1;
+}
+
+.message-content h2{
+    font-family:var(--display);
+    font-size:clamp(40px,6vw,65px);
+    line-height:.95;
+    margin:15px 0 22px;
+}
+
+.message-content h2 span{
+    color:var(--gold);
+}
+
+.message-content p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:2;
+}
+
+/* FOOTER */
+
+.footer{
+    padding:35px 0;
+    background:#040b13;
+}
+
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.footer-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.footer-brand img{
+    width:42px;
+    height:42px;
+    object-fit:contain;
+}
+
+.footer-brand strong{
+    display:block;
+    font-family:var(--display);
+    font-size:20px;
+    letter-spacing:1.5px;
+}
+
+.footer-brand span{
+    color:var(--muted);
+    font-size:8px;
+    letter-spacing:1px;
+}
+
+.footer-copy{
+    color:#778697;
+    font-size:9px;
+    text-align:right;
+    line-height:1.8;
+}
+
+@media(max-width:650px){
+    .nav-inner{min-height:72px}
+    .brand img{width:38px;height:38px}
+    .brand strong{font-size:19px}
+    .back-link{font-size:8px;padding:10px}
+    .hero{min-height:690px}
+    .hero h1{font-size:82px}
+    .hero-trophy{font-size:65px}
+    .winner-photo{height:280px}
+    .winner-card{padding:10px}
+    .winner-info{padding:35px 12px}
+    .footer-inner{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .footer-copy{text-align:left}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="index.html" class="brand">
+            <img src="images/LOGO.png" alt="Logo PPI HSU">
+            <div>
+                <strong>GARUDAFEST</strong>
+                <span>PPI KABUPATEN HSU</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="back-link">
+            ← BACK TO HOME
+        </a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="eyebrow">
+            THE HALL OF CHAMPIONS
+        </div>
+
+        <div class="hero-trophy">🏆</div>
+
+        <h1>
+            OVERALL
+            <span>CHAMPION.</span>
+        </h1>
+
+        <div class="hero-subtitle">
+            The highest achievement of the season.
+        </div>
+
+        <p class="hero-description">
+            Sebuah pencapaian yang lahir dari kerja keras,
+            kedisiplinan, kekompakan, dan semangat untuk
+            memberikan yang terbaik.
+        </p>
+
+        <div class="hero-season">
+            GARUDAFEST · SEASON 01
+        </div>
+
+    </div>
+</section>
+
+<!-- WINNER -->
+<section class="winner-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">THE ONE WHO MADE HISTORY</div>
+            <h2>
+                GRAND <span>CHAMPION.</span>
+            </h2>
+        </div>
+
+        <div class="winner-card">
+
+            <div class="winner-photo">
+
+                <!-- GANTI FILE FOTO DI BAWAH INI -->
+                <img
+                    src="images/garudafest/champion.jpg"
+                    alt="Foto Pasukan Juara Umum"
+                    onerror="this.style.display='none'"
+                >
+
+                <div class="photo-placeholder">
+                    <strong>CHAMPION PHOTO</strong>
+                    <span>GANTI DENGAN FOTO PASUKAN JUARA UMUM</span>
+                </div>
+
+            </div>
+
+            <div class="winner-info">
+
+                <div class="winner-label">
+                    GARUDAFEST SEASON 01
+                </div>
+
+                <h3>
+                    JUARA
+                    <span>UMUM.</span>
+                </h3>
+
+                <div class="winner-divider"></div>
+
+                <!-- GANTI NAMA SEKOLAH DI SINI -->
+                <div class="school-name">
+                    NAMA SEKOLAH
+                </div>
+
+                <div class="school-caption">
+                    OFFICIAL OVERALL CHAMPION
+                </div>
+
+                <div class="winner-seal">
+                    🏆 GRAND CHAMPION · SEASON 01
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- APPRECIATION -->
+<section class="message-section">
+    <div class="container message-content">
+
+        <div class="quote">“</div>
+
+        <h2>
+            A LEGACY OF<br>
+            <span>EXCELLENCE.</span>
+        </h2>
+
+        <p>
+            Selamat kepada Juara Umum GARUDAFEST Season 01.
+            Pencapaian ini merupakan hasil dari dedikasi,
+            kerja sama, latihan, dan semangat pantang menyerah.
+            Semoga prestasi ini menjadi inspirasi untuk terus
+            berkembang dan meraih pencapaian yang lebih tinggi.
+        </p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+
+        <div class="footer-brand">
+            <img src="images/LOGO.png" alt="Logo PPI HSU">
+            <div>
+                <strong>GARUDAFEST</strong>
+                <span>THE SPIRIT OF EXCELLENCE</span>
+            </div>
+        </div>
+
+        <div class="footer-copy">
+            © <span id="year"></span> GARUDAFEST.<br>
+            PURNA PASKIBRAKA INDONESIA KABUPATEN HSU.
+        </div>
+
+    </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* Foto placeholder hanya tampil jika gambar belum tersedia */
+const championImage = document.querySelector(".winner-photo img");
+const photoPlaceholder = document.querySelector(".photo-placeholder");
+
+function checkChampionPhoto(){
+    if(championImage.complete && championImage.naturalWidth > 0){
+        photoPlaceholder.style.display = "none";
+    }
+}
+
+championImage.addEventListener("load",checkChampionPhoto);
+championImage.addEventListener("error",()=>{
+    photoPlaceholder.style.display = "flex";
+});
+
+checkChampionPhoto();
+</script>
+
+</body>
+</html>
