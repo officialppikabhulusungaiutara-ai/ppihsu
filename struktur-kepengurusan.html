@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Struktur Kepengurusan | PPI Kabupaten HSU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#101d35;
+    --navy-dark:#081426;
+    --navy-light:#1a2d4b;
+    --gold:#d6ad57;
+    --gold-light:#ead49f;
+    --white:#fff;
+    --muted:#aab6c7;
+    --light:#f5f6f8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:'DM Sans',sans-serif;
+    color:#18243a;
+    background:#fff;
+    overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(8,20,38,.97);
+    border-bottom:1px solid rgba(214,173,87,.25);
+    backdrop-filter:blur(15px);
+}
+.header-inner{
+    min-height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:47px;height:47px;object-fit:contain}
+.brand-text strong{
+    display:block;color:white;font-size:13px;letter-spacing:1px;
+}
+.brand-text span{
+    display:block;margin-top:4px;color:var(--gold);
+    font-size:9px;letter-spacing:1.5px;
+}
+.nav{display:flex;align-items:center;gap:23px}
+.nav a{
+    color:#d4dbe5;font-size:11px;font-weight:700;transition:.3s;
+}
+.nav a:hover{color:var(--gold)}
+.nav .back-link{
+    padding:11px 16px;border:1px solid rgba(214,173,87,.6);
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    min-height:410px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    background:
+        linear-gradient(90deg,rgba(8,20,38,.98),rgba(16,29,53,.89)),
+        url("images/PPI.jpg") center/cover;
+}
+.hero::after{
+    content:"PPI";
+    position:absolute;right:-25px;bottom:-75px;
+    font-family:'Playfair Display',serif;
+    font-size:330px;font-weight:800;
+    color:rgba(255,255,255,.035);
+    pointer-events:none;
+}
+.hero-content{
+    position:relative;z-index:2;
+    padding:80px 0;max-width:780px;
+}
+.eyebrow{
+    display:flex;align-items:center;gap:12px;
+    color:var(--gold);font-size:10px;font-weight:800;
+    letter-spacing:3px;
+}
+.eyebrow::before{
+    content:"";width:35px;height:2px;background:var(--gold);
+}
+.hero h1{
+    margin-top:22px;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,6vw,65px);
+    line-height:1.15;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+    max-width:620px;margin-top:20px;
+    color:#c3cbd7;font-size:14px;line-height:1.9;
+}
+.hero-meta{
+    display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;
+}
+.hero-meta span{
+    padding:10px 15px;
+    border:1px solid rgba(214,173,87,.35);
+    color:var(--gold-light);font-size:9px;
+    font-weight:700;letter-spacing:1.5px;
+}
+
+/* GENERAL SECTION */
+
+.section{padding:85px 0}
+.section-heading{margin-bottom:42px}
+.section-heading.center{text-align:center}
+.kicker{
+    color:#ad8538;font-size:10px;
+    font-weight:800;letter-spacing:2.5px;
+}
+.section-heading h2{
+    margin-top:12px;color:var(--navy);
+    font-family:'Playfair Display',serif;
+    font-size:clamp(29px,4vw,39px);line-height:1.25;
+}
+.section-heading p{
+    max-width:660px;margin:14px auto 0;
+    color:#788397;font-size:13px;line-height:1.9;
+}
+.gold-line{
+    width:55px;height:3px;margin-top:18px;background:var(--gold);
+}
+.center .gold-line{margin-left:auto;margin-right:auto}
+
+/* PEMBINA */
+
+.advisor-section{background:#f6f7f9}
+.advisor-card{
+    display:grid;grid-template-columns:330px 1fr;
+    background:white;border:1px solid #e6e9ee;
+    box-shadow:0 15px 40px rgba(16,29,53,.07);
+}
+.advisor-photo{min-height:340px;background:#e8ebef}
+.advisor-photo img{
+    width:100%;height:100%;min-height:340px;
+    object-fit:cover;object-position:center;
+}
+.advisor-info{
+    padding:45px;display:flex;flex-direction:column;
+    justify-content:center;
+}
+.label{
+    color:#ae873e;font-size:10px;font-weight:800;
+    letter-spacing:2px;
+}
+.advisor-info h3{
+    margin-top:15px;color:var(--navy);
+    font-family:'Playfair Display',serif;font-size:32px;
+}
+.advisor-info p{
+    margin-top:12px;color:#7b8798;
+    font-size:13px;line-height:1.8;
+}
+.advisor-line{
+    width:60px;height:3px;margin-top:25px;background:var(--gold);
+}
+
+/* DEWAN PENASIHAT */
+
+.advice-section{background:white}
+.advice-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+}
+.advice-card{
+    display:flex;align-items:center;gap:20px;
+    padding:28px;border:1px solid #e7eaf0;background:#fff;
+    transition:.3s;
+}
+.advice-card:hover{
+    border-color:var(--gold);transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(16,29,53,.07);
+}
+.advice-icon{
+    flex:0 0 55px;width:55px;height:55px;
+    display:grid;place-items:center;color:var(--gold);
+    background:var(--navy);font-size:22px;
+}
+.advice-card small{
+    display:block;color:#ae873e;font-size:9px;
+    font-weight:800;letter-spacing:1.5px;
+}
+.advice-card h3{
+    margin-top:7px;color:var(--navy);
+    font-family:'Playfair Display',serif;font-size:19px;
+}
+.advice-card p{margin-top:5px;color:#7d8999;font-size:11px}
+
+/* MPO */
+
+.mpo-section{
+    padding:80px 0;color:white;background:var(--navy);
+}
+.mpo-section .section-heading h2{color:white}
+.mpo-section .section-heading p{color:#aeb9c8}
+.mpo-panel{
+    border:1px solid rgba(214,173,87,.35);
+    background:rgba(255,255,255,.035);
+}
+.mpo-header{
+    padding:24px 30px;
+    background:rgba(214,173,87,.1);
+    border-bottom:1px solid rgba(214,173,87,.3);
+}
+.mpo-header small{
+    color:var(--gold);font-size:9px;
+    font-weight:800;letter-spacing:2px;
+}
+.mpo-header h3{
+    margin-top:7px;color:white;
+    font-family:'Playfair Display',serif;font-size:24px;
+}
+.mpo-body{padding:30px}
+.mpo-chair{
+    padding:18px 22px;border-left:3px solid var(--gold);
+    background:rgba(255,255,255,.06);
+}
+.mpo-chair small,.mpo-member small{
+    display:block;color:var(--gold);font-size:9px;
+    font-weight:800;letter-spacing:1.5px;
+}
+.mpo-chair strong{
+    display:block;margin-top:7px;color:white;font-size:15px;
+}
+.mpo-members{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:14px;margin-top:17px;
+}
+.mpo-member{
+    padding:17px;border:1px solid rgba(255,255,255,.12);
+}
+.mpo-member strong{
+    display:block;margin-top:7px;color:#e0e5ed;font-size:12px;
+}
+
+/* PIMPINAN PUSAT DAN PROVINSI */
+
+.external-leadership-section{
+    padding:95px 0;
+    background:white;
+}
+.external-leadership-section .section-heading h2{color:var(--navy)}
+.external-leadership-section .chairman-card{
+    max-width:900px;
+    margin:0 auto;
+}
+.external-leadership-section .chairman-card + .chairman-card{
+    margin-top:25px;
+}
+
+/* PIMPINAN KABUPATEN */
+
+.leadership-section{background:#f6f7f9}
+.leadership-section .chairman-card{
+    max-width:850px;margin:0 auto;
+}
+
+/* KARTU PIMPINAN */
+
+.chairman-card{
+    position:relative;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    overflow:hidden;color:white;
+    background:var(--navy);
+    box-shadow:0 20px 45px rgba(16,29,53,.15);
+}
+.chairman-photo{min-height:320px;background:#263650}
+.chairman-photo img{
+    width:100%;height:100%;min-height:320px;
+    object-fit:cover;object-position:center;
+}
+.chairman-info{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:40px;
+    background:
+        radial-gradient(circle at 95% 5%,rgba(214,173,87,.12),transparent 35%),
+        var(--navy);
+}
+.chairman-info .label{color:var(--gold)}
+.chairman-info h3{
+    margin-top:14px;font-family:'Playfair Display',serif;
+    font-size:34px;
+}
+.chairman-info p{
+    margin-top:12px;color:#bdc7d5;
+    font-size:12px;line-height:1.8;
+}
+.chairman-info .period{
+    margin-top:25px;color:var(--gold);
+    font-size:10px;font-weight:800;letter-spacing:2px;
+}
+
+/* PENGURUS KABUPATEN */
+
+.management-section{
+    position:relative;padding:100px 0;overflow:hidden;
+    background:
+        radial-gradient(circle at 0% 100%,rgba(214,173,87,.09),transparent 30%),
+        #f5f6f8;
+}
+.management-section::after{
+    content:"PURNA PASKIBRAKA INDONESIA";
+    position:absolute;right:-25px;top:55px;
+    color:rgba(16,29,53,.035);
+    font-family:'Playfair Display',serif;
+    font-size:115px;font-weight:800;pointer-events:none;
+}
+.management-section .container{position:relative;z-index:1}
+.management-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+}
+.management-card{
+    position:relative;display:flex;align-items:stretch;
+    min-height:170px;overflow:hidden;padding:0;text-align:left;
+    background:white;border:1px solid #e3e7ed;
+    box-shadow:0 10px 30px rgba(16,29,53,.045);
+    transition:.35s ease;
+}
+.management-card:hover{
+    transform:translateY(-6px);border-color:var(--gold);
+    box-shadow:0 18px 35px rgba(16,29,53,.11);
+}
+.management-number{
+    flex:0 0 82px;width:82px;display:flex;
+    align-items:center;justify-content:center;
+    background:var(--navy);color:var(--gold);
+    font-family:'Playfair Display',serif;font-size:31px;
+    position:relative;
+}
+.management-number::after{
+    content:"";position:absolute;right:-7px;top:0;
+    width:14px;height:100%;background:var(--gold);
+    opacity:.18;transform:skewX(-7deg);
+}
+.management-info{
+    flex:1;padding:27px 25px;
+    display:flex;flex-direction:column;justify-content:center;
+}
+.management-card small{
+    display:inline-block;width:fit-content;color:#a77e32;
+    font-size:9px;font-weight:800;letter-spacing:2px;
+    padding-bottom:8px;border-bottom:1px solid rgba(214,173,87,.6);
+}
+.management-card h3{
+    margin-top:11px;color:var(--navy);
+    font-family:'Playfair Display',serif;
+    font-size:23px;font-weight:700;line-height:1.3;
+}
+.management-card p{
+    margin-top:8px;color:#8791a0;
+    font-size:10px;letter-spacing:.5px;
+}
+.management-card::after{
+    content:"PPI";position:absolute;right:12px;bottom:-23px;
+    color:rgba(16,29,53,.035);
+    font-family:'Playfair Display',serif;
+    font-size:75px;font-weight:800;pointer-events:none;
+}
+
+/* BIDANG KEPENGURUSAN */
+
+.fields-section{
+    position:relative;padding:95px 0;overflow:hidden;color:white;
+    background:
+        radial-gradient(circle at 90% 5%,rgba(214,173,87,.12),transparent 30%),
+        linear-gradient(135deg,#081426,#101d35 65%,#14243d);
+}
+.fields-section::before{
+    content:"PPI";position:absolute;right:-35px;top:80px;
+    font-family:'Playfair Display',serif;font-size:240px;
+    font-weight:800;color:rgba(255,255,255,.025);
+    pointer-events:none;
+}
+.fields-section .container{position:relative;z-index:1}
+.fields-section .section-heading h2{color:white}
+.fields-section .section-heading p{color:#b7c1d0}
+.fields-section .kicker{color:var(--gold)}
+.fields-intro-meta{
+    display:flex;justify-content:center;gap:12px;
+    flex-wrap:wrap;margin-top:25px;
+}
+.fields-intro-meta span{
+    padding:9px 15px;border:1px solid rgba(214,173,87,.3);
+    color:#e8d5a9;font-size:10px;font-weight:700;letter-spacing:1px;
+}
+.fields-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.field-card{
+    position:relative;overflow:hidden;padding:30px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:5px;transition:.35s ease;
+}
+.field-card:hover{
+    background:rgba(255,255,255,.075);
+    border-color:rgba(214,173,87,.65);
+    transform:translateY(-5px);
+    box-shadow:0 18px 40px rgba(0,0,0,.2);
+}
+.field-card::after{
+    content:"";position:absolute;width:100px;height:100px;
+    right:-45px;top:-45px;
+    border:1px solid rgba(214,173,87,.2);
+    transform:rotate(45deg);pointer-events:none;
+}
+.field-top{
+    display:flex;align-items:flex-start;gap:18px;
+    padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.13);
+}
+.field-index{
+    flex:0 0 58px;width:58px;height:58px;
+    display:grid;place-items:center;color:var(--gold);
+    background:rgba(214,173,87,.1);
+    border:1px solid rgba(214,173,87,.45);
+    font-family:'Playfair Display',serif;font-size:26px;
+}
+.field-heading{flex:1}
+.field-heading small{
+    display:block;margin:2px 0 7px;color:var(--gold);
+    font-size:9px;font-weight:800;letter-spacing:2px;
+}
+.field-heading h3{
+    margin:0;color:white;
+    font-family:'Playfair Display',serif;
+    font-size:20px;line-height:1.4;
+}
+.field-leader{
+    display:flex;align-items:center;gap:15px;
+    margin-top:22px;padding:17px;
+    background:rgba(214,173,87,.09);
+    border-left:3px solid var(--gold);
+}
+.leader-symbol{
+    flex:0 0 40px;width:40px;height:40px;
+    display:grid;place-items:center;color:var(--gold);
+    background:rgba(214,173,87,.12);font-size:17px;
+}
+.field-leader small{
+    display:block;margin-bottom:5px;color:var(--gold);
+    font-size:9px;font-weight:800;letter-spacing:1.5px;
+}
+.field-leader strong{color:white;font-size:14px}
+.members{margin-top:24px}
+.member-heading{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-bottom:15px;color:var(--gold);
+    font-size:9px;font-weight:800;letter-spacing:1.7px;
+}
+.member-heading span:last-child{
+    color:#aab6c7;font-size:9px;letter-spacing:0;
+}
+.member-list{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.member-item{
+    display:flex;align-items:center;gap:9px;
+    min-height:37px;color:#d9e0e9;font-size:11px;line-height:1.5;
+}
+.member-item::before{
+    content:"";flex:0 0 6px;width:6px;height:6px;
+    background:var(--gold);transform:rotate(45deg);
+}
+.field-footer{
+    display:flex;justify-content:space-between;
+    align-items:center;gap:10px;margin-top:25px;padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#8998ac;font-size:9px;letter-spacing:1px;
+}
+.field-footer strong{color:var(--gold);font-weight:700}
+
+/* FOOTER */
+
+.footer{
+    padding:35px 0;color:#aeb9c8;background:#07111f;
+    border-top:1px solid rgba(214,173,87,.25);
+}
+.footer-inner{
+    display:flex;align-items:center;
+    justify-content:space-between;gap:20px;
+}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand img{width:42px;height:42px;object-fit:contain}
+.footer-brand strong{display:block;color:white;font-size:11px}
+.footer-brand span{
+    display:block;margin-top:5px;color:var(--gold);font-size:9px;
+}
+.footer-copy{font-size:10px;text-align:right;line-height:1.8}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+    .nav{gap:12px}
+    .nav a{font-size:10px}
+    .advisor-card,.chairman-card{grid-template-columns:260px 1fr}
+}
+
+@media(max-width:700px){
+    .header-inner{min-height:70px}
+    .nav{gap:9px}
+    .nav a:not(.back-link){display:none}
+    .brand img{width:40px;height:40px}
+    .brand-text strong{font-size:11px}
+    .brand-text span{font-size:8px}
+
+    .hero{min-height:370px}
+    .hero-content{padding:65px 0}
+    .hero p{font-size:12px}
+    .section{padding:65px 0}
+
+    .advisor-card,.chairman-card{grid-template-columns:1fr}
+    .advisor-photo,.advisor-photo img{
+        min-height:280px;max-height:330px;
+    }
+    .advisor-info{padding:28px}
+    .advisor-info h3{font-size:26px}
+
+    .advice-grid{grid-template-columns:1fr}
+    .mpo-members{grid-template-columns:1fr}
+
+    .external-leadership-section{padding:70px 0}
+    .external-leadership-section .chairman-card + .chairman-card{
+        margin-top:20px;
+    }
+
+    .chairman-photo,.chairman-photo img{
+        min-height:300px;max-height:360px;
+    }
+    .chairman-info{padding:30px}
+    .chairman-info h3{font-size:29px}
+
+    .management-section{padding:70px 0}
+    .management-grid{grid-template-columns:1fr;gap:14px}
+    .management-card{min-height:145px}
+    .management-number{
+        flex-basis:65px;width:65px;font-size:25px;
+    }
+    .management-info{padding:22px 19px}
+    .management-card h3{font-size:20px}
+    .management-section::after{font-size:70px}
+
+    .fields-section{padding:65px 0}
+    .fields-grid{grid-template-columns:1fr;gap:15px}
+    .field-card{padding:23px}
+    .field-heading h3{font-size:18px}
+    .field-index{
+        flex-basis:50px;width:50px;height:50px;font-size:22px;
+    }
+    .member-item{font-size:10px}
+    .fields-section::before{font-size:150px;right:-25px}
+
+    .footer-inner{flex-direction:column;align-items:flex-start}
+    .footer-copy{text-align:left}
+}
+
+@media(max-width:360px){
+    .member-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <img src="images/LOGO.png" alt="Logo PPI HSU">
+            <div class="brand-text">
+                <strong>PPI KABUPATEN HSU</strong>
+                <span>PURNA PASKIBRAKA INDONESIA</span>
+            </div>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html">Beranda</a>
+            <a href="tentang-kami.html">Profil</a>
+            <a href="#struktur">Organisasi</a>
+            <a href="#bidang">Bidang</a>
+            <a href="index.html" class="back-link">Kembali</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">ORGANIZATIONAL STRUCTURE</div>
+
+            <h1>
+                Struktur<br>
+                <span>Kepengurusan</span>
+            </h1>
+
+            <p>
+                Susunan kepengurusan Purna Paskibraka Indonesia
+                Kabupaten Hulu Sungai Utara sebagai landasan
+                koordinasi, pengabdian, dan pelaksanaan organisasi.
+            </p>
+
+            <div class="hero-meta">
+                <span>PERIODE 2026–2031</span>
+                <span>KABUPATEN HULU SUNGAI UTARA</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PEMBINA -->
+<section class="section advisor-section" id="pembina">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="kicker">PELINDUNG ORGANISASI</div>
+            <h2>Pembina</h2>
+            <div class="gold-line"></div>
+            <p>
+                Pembina organisasi Purna Paskibraka Indonesia
+                Kabupaten Hulu Sungai Utara.
+            </p>
+        </div>
+
+        <div class="advisor-card">
+            <div class="advisor-photo">
+                <img src="images/BUPATI.jpg" alt="Pembina PPI HSU">
+            </div>
+
+            <div class="advisor-info">
+                <div class="label">PEMBINA PPI HSU</div>
+                <h3>Bupati Hulu Sungai Utara</h3>
+                <p>
+                    Bupati Hulu Sungai Utara sebagai Pembina
+                    Purna Paskibraka Indonesia Kabupaten
+                    Hulu Sungai Utara.
+                </p>
+                <div class="advisor-line"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DEWAN PENASIHAT -->
+<section class="section advice-section">
+    <div class="container">
+
+        <div class="section-heading center">
+            <div class="kicker">UNSUR PENASIHAT</div>
+            <h2>Dewan Penasihat</h2>
+            <div class="gold-line"></div>
+            <p>
+                Unsur penasihat yang memberikan arahan,
+                pertimbangan, dan dukungan bagi organisasi.
+            </p>
+        </div>
+
+        <div class="advice-grid">
+
+            <div class="advice-card">
+                <div class="advice-icon">✦</div>
+                <div>
+                    <small>DEWAN PENASIHAT</small>
+                    <h3>Kapolres Hulu Sungai Utara</h3>
+                    <p>Kepolisian Resor Hulu Sungai Utara</p>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="advice-icon">✦</div>
+                <div>
+                    <small>DEWAN PENASIHAT</small>
+                    <h3>Dandim 1001 HSU/BLG</h3>
+                    <p>Kodim 1001 Hulu Sungai Utara/Barito Kuala</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MPO -->
+<section class="mpo-section">
+    <div class="container">
+
+        <div class="section-heading center">
+            <div class="kicker">MAJELIS ORGANISASI</div>
+            <h2>Majelis Pertimbangan Organisasi</h2>
+            <div class="gold-line"></div>
+            <p>
+                Unsur yang memberikan pertimbangan dan
+                pengawasan terhadap jalannya organisasi.
+            </p>
+        </div>
+
+        <div class="mpo-panel">
+
+            <div class="mpo-header">
+                <small>MAJELIS PERTIMBANGAN ORGANISASI</small>
+                <h3>MPO PPI Kabupaten HSU</h3>
+            </div>
+
+            <div class="mpo-body">
+
+                <div class="mpo-chair">
+                    <small>KETUA MPO</small>
+                    <strong>YUSFIANOOR</strong>
+                </div>
+
+                <div class="mpo-members">
+
+                    <div class="mpo-member">
+                        <small>ANGGOTA MPO 01</small>
+                        <strong>RUSTAM</strong>
+                    </div>
+
+                    <div class="mpo-member">
+                        <small>ANGGOTA MPO 02</small>
+                        <strong>Moch. ARIFIL, S.STP., M.I.P.</strong>
+                    </div>
+
+                    <div class="mpo-member">
+                        <small>ANGGOTA MPO 03</small>
+                        <strong>SYARIF HIDAYATULLAH</strong>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PIMPINAN PUSAT DAN PROVINSI -->
+<section class="external-leadership-section" id="pimpinan-pusat-provinsi">
+    <div class="container">
+
+        <div class="section-heading center">
+            <div class="kicker">ORGANISASI</div>
+            <h2>Pimpinan Pusat & Provinsi</h2>
+            <div class="gold-line"></div>
+            <p>
+                Pimpinan Purna Paskibraka Indonesia pada tingkat
+                Pusat dan Provinsi yang menjadi bagian dari
+                struktur organisasi secara berjenjang.
+            </p>
+        </div>
+
+        <!-- KETUA UMUM PENGURUS PUSAT -->
+        <div class="chairman-card">
+
+            <div class="chairman-photo">
+                <img src="images/KETUA-UMUM-PUSAT.png"
+                     alt="Abdul Kadir Karding">
+            </div>
+
+            <div class="chairman-info">
+                <div class="label">KETUA UMUM PENGURUS PUSAT</div>
+
+                <h3>Abdul Kadir Karding</h3>
+
+                <p>
+                    Ketua Umum Pengurus Pusat
+                    Purna Paskibraka Indonesia.
+                </p>
+
+                <div class="period">
+                    MASA BAKTI 2026–2031
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KETUA PENGURUS PROVINSI -->
+        <div class="chairman-card">
+
+            <div class="chairman-photo">
+                <img src="images/KETUA-PROVINSI.png"
+                     alt="Hj. Ananda">
+            </div>
+
+            <div class="chairman-info">
+                <div class="label">KETUA PENGURUS PROVINSI</div>
+
+                <h3>Hj. Ananda</h3>
+
+                <p>
+                    Ketua Pengurus Provinsi
+                    Purna Paskibraka Indonesia
+                    Kalimantan Selatan.
+                </p>
+
+                <div class="period">
+                    MASA BAKTI 2026–2031
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- KETUA PPI KABUPATEN HSU -->
+<section class="section leadership-section" id="struktur">
+    <div class="container">
+
+        <div class="section-heading center">
+            <div class="kicker">PIMPINAN TINGKAT KABUPATEN</div>
+            <h2>Ketua PPI HSU</h2>
+            <div class="gold-line"></div>
+            <p>
+                Pimpinan Pengurus Kabupaten Purna Paskibraka
+                Indonesia Hulu Sungai Utara Masa Bakti 2026–2031.
+            </p>
+        </div>
+
+        <!-- KETUA PPI HSU -->
+        <div class="chairman-card">
+
+            <div class="chairman-photo">
+                <img src="images/KETUA.jpeg"
+                     alt="Eddy Gusfa">
+            </div>
+
+            <div class="chairman-info">
+                <div class="label">KETUA PENGURUS KABUPATEN</div>
+
+                <h3>Eddy Gusfa</h3>
+
+                <p>
+                    Ketua Purna Paskibraka Indonesia
+                    Kabupaten Hulu Sungai Utara.
+                </p>
+
+                <div class="period">
+                    MASA BAKTI 2026–2031
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PENGURUS KABUPATEN -->
+<section class="section management-section" id="pengurus">
+    <div class="container">
+
+        <div class="section-heading center">
+            <div class="kicker">UNSUR PENGURUS</div>
+            <h2>Pengurus Kabupaten</h2>
+            <div class="gold-line"></div>
+            <p>
+                Unsur pimpinan dan pengelola organisasi yang
+                menjalankan koordinasi, administrasi, serta
+                pengelolaan keuangan PPI Kabupaten HSU.
+            </p>
+        </div>
+
+        <div class="management-grid">
+
+            <article class="management-card">
+                <div class="management-number">01</div>
+                <div class="management-info">
+                    <small>WAKIL KETUA</small>
+                    <h3>Akhmad Mutawali</h3>
+                    <p>PENGURUS KABUPATEN PPI HSU</p>
+                </div>
+            </article>
+
+            <article class="management-card">
+                <div class="management-number">02</div>
+                <div class="management-info">
+                    <small>SEKRETARIS</small>
+                    <h3>Muhammad Ridha</h3>
+                    <p>PENGURUS KABUPATEN PPI HSU</p>
+                </div>
+            </article>
+
+            <article class="management-card">
+                <div class="management-number">03</div>
+                <div class="management-info">
+                    <small>BENDAHARA</small>
+                    <h3>Tina Salsabiela</h3>
+                    <p>PENGURUS KABUPATEN PPI HSU</p>
+                </div>
+            </article>
+
+            <article class="management-card">
+                <div class="management-number">04</div>
+                <div class="management-info">
+                    <small>WAKIL BENDAHARA</small>
+                    <h3>Siti Ayudia Monita</h3>
+                    <p>PENGURUS KABUPATEN PPI HSU</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- BIDANG KEPENGURUSAN -->
+<section class="fields-section" id="bidang">
+    <div class="container">
+
+        <div class="section-heading center">
+            <div class="kicker">UNSUR PELAKSANA ORGANISASI</div>
+            <h2>Bidang Kepengurusan</h2>
+            <div class="gold-line"></div>
+            <p>
+                Lima bidang strategis yang menjalankan fungsi,
+                pengembangan, dan pelaksanaan program kerja
+                Purna Paskibraka Indonesia Kabupaten Hulu Sungai Utara.
+            </p>
+
+            <div class="fields-intro-meta">
+                <span>05 BIDANG</span>
+                <span>MASA BAKTI 2026–2031</span>
+                <span>PPI HSU</span>
+            </div>
+        </div>
+
+        <div class="fields-grid">
+
+            <!-- BIDANG 01 -->
+            <article class="field-card">
+
+                <div class="field-top">
+                    <div class="field-index">01</div>
+                    <div class="field-heading">
+                        <small>BIDANG PERTAMA</small>
+                        <h3>Kaderisasi dan Pengembangan SDM</h3>
+                    </div>
+                </div>
+
+                <div class="field-leader">
+                    <div class="leader-symbol">✦</div>
+                    <div>
+                        <small>KETUA BIDANG</small>
+                        <strong>Jahrani</strong>
+                    </div>
+                </div>
+
+                <div class="members">
+                    <div class="member-heading">
+                        <span>ANGGOTA BIDANG</span>
+                        <span>04 PERSONEL</span>
+                    </div>
+
+                    <div class="member-list">
+                        <div class="member-item">Muhammad Faisal</div>
+                        <div class="member-item">Jumiyati</div>
+                        <div class="member-item">Nama Anggota</div>
+                        <div class="member-item">Nama Anggota</div>
+                    </div>
+                </div>
+
+                <div class="field-footer">
+                    <span>PPI KABUPATEN HSU</span>
+                    <strong>DIVISI 01</strong>
+                </div>
+
+            </article>
+
+            <!-- BIDANG 02 -->
+            <article class="field-card">
+
+                <div class="field-top">
+                    <div class="field-index">02</div>
+                    <div class="field-heading">
+                        <small>BIDANG KEDUA</small>
+                        <h3>Inovasi, Kreativitas dan Prestasi</h3>
+                    </div>
+                </div>
+
+                <div class="field-leader">
+                    <div class="leader-symbol">✦</div>
+                    <div>
+                        <small>KETUA BIDANG</small>
+                        <strong>Muhammad Zikri Rahman</strong>
+                    </div>
+                </div>
+
+                <div class="members">
+                    <div class="member-heading">
+                        <span>ANGGOTA BIDANG</span>
+                        <span>06 PERSONEL</span>
+                    </div>
+
+                    <div class="member-list">
+                        <div class="member-item">Rudiansyah</div>
+                        <div class="member-item">Hidayatullah Febrian</div>
+                        <div class="member-item">M. Shalahudin</div>
+                        <div class="member-item">Nama Anggota</div>
+                        <div class="member-item">Nama Anggota</div>
+                        <div class="member-item">Nama Anggota</div>
+                    </div>
+                </div>
+
+                <div class="field-footer">
+                    <span>PPI KABUPATEN HSU</span>
+                    <strong>DIVISI 02</strong>
+                </div>
+
+            </article>
+
+            <!-- BIDANG 03 -->
+            <article class="field-card">
+
+                <div class="field-top">
+                    <div class="field-index">03</div>
+                    <div class="field-heading">
+                        <small>BIDANG KETIGA</small>
+                        <h3>Kewirausahaan dan Kemandirian</h3>
+                    </div>
+                </div>
+
+                <div class="field-leader">
+                    <div class="leader-symbol">✦</div>
+                    <div>
+                        <small>KETUA BIDANG</small>
+                        <strong>Muhammad Rafik</strong>
+                    </div>
+                </div>
+
+                <div class="members">
+                    <div class="member-heading">
+                        <span>ANGGOTA BIDANG</span>
+                        <span>02 PERSONEL</span>
+                    </div>
+
+                    <div class="member-list">
+                        <div class="member-item">Nama Anggota</div>
+                        <div class="member-item">Nama Anggota</div>
+                    </div>
+                </div>
+
+                <div class="field-footer">
+                    <span>PPI KABUPATEN HSU</span>
+                    <strong>DIVISI 03</strong>
+                </div>
+
+            </article>
+
+            <!-- BIDANG 04 -->
+            <article class="field-card">
+
+                <div class="field-top">
+                    <div class="field-index">04</div>
+                    <div class="field-heading">
+                        <small>BIDANG KEEMPAT</small>
+                        <h3>Administrasi dan Tata Kelola Keanggotaan</h3>
+                    </div>
+                </div>
+
+                <div class="field-leader">
+                    <div class="leader-symbol">✦</div>
+                    <div>
+                        <small>KETUA BIDANG</small>
+                        <strong>Muhammad Adli Rafi</strong>
+                    </div>
+                </div>
+
+                <div class="members">
+                    <div class="member-heading">
+                        <span>ANGGOTA BIDANG</span>
+                        <span>02 PERSONEL</span>
+                    </div>
+
+                    <div class="member-list">
+                        <div class="member-item">Sha'dilla Amelia Saputri</div>
+                        <div class="member-item">Berdatus Souvia</div>
+                    </div>
+                </div>
+
+                <div class="field-footer">
+                    <span>PPI KABUPATEN HSU</span>
+                    <strong>DIVISI 04</strong>
+                </div>
+
+            </article>
+
+            <!-- BIDANG 05 -->
+            <article class="field-card">
+
+                <div class="field-top">
+                    <div class="field-index">05</div>
+                    <div class="field-heading">
+                        <small>BIDANG KELIMA</small>
+                        <h3>Media, Kreatif dan Dokumentasi</h3>
+                    </div>
+                </div>
+
+                <div class="field-leader">
+                    <div class="leader-symbol">✦</div>
+                    <div>
+                        <small>KETUA BIDANG</small>
+                        <strong>M. Zaffarul Azzalna Al Azhar</strong>
+                    </div>
+                </div>
+
+                <div class="members">
+                    <div class="member-heading">
+                        <span>ANGGOTA BIDANG</span>
+                        <span>02 PERSONEL</span>
+                    </div>
+
+                    <div class="member-list">
+                        <div class="member-item">Muhammad Rafi'i</div>
+                        <div class="member-item">Rahmat</div>
+                    </div>
+                </div>
+
+                <div class="field-footer">
+                    <span>PPI KABUPATEN HSU</span>
+                    <strong>DIVISI 05</strong>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+
+        <div class="footer-brand">
+            <img src="images/LOGO.png" alt="Logo PPI HSU">
+            <div>
+                <strong>PURNA PASKIBRAKA INDONESIA</strong>
+                <span>KABUPATEN HULU SUNGAI UTARA</span>
+            </div>
+        </div>
+
+        <div class="footer-copy">
+            © 2026 PPI Kabupaten Hulu Sungai Utara.<br>
+            Bersatu. Berkarya. Dan Berprestasi.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<title>Participants Directory — GARUDAFEST</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --navy:#071321;
+    --navy2:#0c1c2e;
+    --navy3:#142940;
+    --gold:#d6ad62;
+    --gold2:#f0d49a;
+    --white:#f6f3ec;
+    --muted:#9ba9b8;
+    --line:rgba(255,255,255,.12);
+    --display:'Barlow Condensed',sans-serif;
+    --body:'DM Sans',sans-serif;
+    --serif:'Playfair Display',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    background:var(--navy);
+    color:var(--white);
+    font-family:var(--body);
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1180px,90%);margin:auto}
+
+/* NAVBAR */
+.navbar{
+    min-height:80px;
+    border-bottom:1px solid var(--line);
+    background:rgba(4,12,21,.97);
+}
+.nav-inner{
+    min-height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:45px;height:45px;object-fit:contain}
+.brand-name{
+    font-family:var(--display);
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+.brand-sub{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    letter-spacing:1.7px;
+}
+.back-link{
+    color:var(--gold);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+/* HERO */
+.page-hero{
+    padding:100px 0 75px;
+    background:
+        linear-gradient(90deg,rgba(3,10,18,.96),rgba(3,10,18,.65)),
+        url("images/garudafest/hero.jpg") center/cover;
+    border-bottom:1px solid rgba(214,173,98,.2);
+}
+.eyebrow{
+    color:var(--gold);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+.page-hero h1{
+    font-family:var(--display);
+    font-size:clamp(65px,11vw,125px);
+    line-height:.88;
+    font-weight:900;
+    margin-top:22px;
+}
+.page-hero h1 span{color:var(--gold)}
+.page-hero p{
+    max-width:580px;
+    color:#c0cbd5;
+    font-size:13px;
+    line-height:1.9;
+    margin-top:22px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    border:1px solid var(--line);
+    background:var(--line);
+    margin-top:-1px;
+}
+.stat{
+    background:#091827;
+    padding:25px;
+}
+.stat strong{
+    display:block;
+    font-family:var(--display);
+    font-size:48px;
+    color:var(--gold);
+    line-height:1;
+}
+.stat span{
+    display:block;
+    margin-top:8px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:var(--muted);
+}
+
+/* DIRECTORY */
+.directory{padding:85px 0 110px}
+.directory-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:25px;
+}
+.directory-heading h2{
+    font-family:var(--display);
+    font-size:clamp(42px,6vw,68px);
+    line-height:.95;
+    margin-top:15px;
+}
+.directory-heading h2 span{color:var(--gold)}
+.directory-heading p{
+    max-width:380px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
+}
+.search-area{
+    display:flex;
+    gap:12px;
+    margin-top:40px;
+}
+.search-box{
+    width:100%;
+    min-height:55px;
+    padding:0 18px;
+    color:white;
+    background:#0c1c2e;
+    border:1px solid var(--line);
+    outline:none;
+    font-size:12px;
+}
+.search-box:focus{border-color:var(--gold)}
+.search-box::placeholder{color:#77889a}
+.directory-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin:25px 0 15px;
+    color:var(--muted);
+    font-size:10px;
+}
+.directory-info strong{color:var(--gold)}
+.school-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+.school-card{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    padding:19px;
+    background:linear-gradient(120deg,#10243a,#0a1929);
+    border:1px solid var(--line);
+    transition:.25s;
+}
+.school-card:hover{
+    border-color:rgba(214,173,98,.7);
+    transform:translateY(-3px);
+}
+.school-number{
+    flex-shrink:0;
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    color:var(--gold);
+    background:rgba(214,173,98,.09);
+    border:1px solid rgba(214,173,98,.25);
+    font-family:var(--display);
+    font-size:18px;
+    font-weight:800;
+}
+.school-name{
+    flex:1;
+    font-size:11px;
+    font-weight:700;
+    line-height:1.6;
+}
+.team-count{
+    flex-shrink:0;
+    text-align:center;
+    padding:8px 10px;
+    min-width:65px;
+    background:rgba(214,173,98,.09);
+    border:1px solid rgba(214,173,98,.22);
+}
+.team-count strong{
+    display:block;
+    color:var(--gold);
+    font-family:var(--display);
+    font-size:22px;
+    line-height:1;
+}
+.team-count span{
+    display:block;
+    color:var(--muted);
+    font-size:7px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-top:4px;
+}
+.empty-state{
+    display:none;
+    padding:50px 20px;
+    text-align:center;
+    color:var(--muted);
+    border:1px dashed var(--line);
+    font-size:12px;
+    line-height:1.8;
+}
+.empty-state strong{
+    display:block;
+    color:var(--gold);
+    font-family:var(--display);
+    font-size:30px;
+}
+
+/* FOOTER */
+.footer{
+    background:#040b13;
+    border-top:1px solid var(--line);
+    padding:35px 0;
+}
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand img{width:40px;height:40px;object-fit:contain}
+.footer-brand strong{
+    display:block;
+    font-family:var(--display);
+    font-size:21px;
+    letter-spacing:2px;
+}
+.footer-brand span{
+    color:var(--muted);
+    font-size:8px;
+    letter-spacing:1px;
+}
+.footer-copy{
+    color:#788696;
+    font-size:9px;
+    text-align:right;
+    line-height:1.8;
+}
+
+@media(max-width:700px){
+    .nav-inner{min-height:70px}
+    .brand img{width:38px;height:38px}
+    .brand-name{font-size:20px}
+    .page-hero{padding:80px 0 60px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:last-child{grid-column:1/-1}
+    .stat{padding:20px}
+    .stat strong{font-size:39px}
+    .directory{padding:65px 0 80px}
+    .directory-heading{display:block}
+    .directory-heading p{margin-top:17px}
+    .school-grid{grid-template-columns:1fr}
+    .directory-info{align-items:flex-start;flex-direction:column}
+    .footer-inner{align-items:flex-start;flex-direction:column}
+    .footer-copy{text-align:left}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="brand">
+            <img src="images/LOGO.png" alt="Logo PPI HSU">
+            <div>
+                <div class="brand-name">GARUDAFEST</div>
+                <span class="brand-sub">PPI KABUPATEN HSU</span>
+            </div>
+        </a>
+        <a href="index.html" class="back-link">← BACK TO HOME</a>
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+        <div class="eyebrow">OFFICIAL PARTICIPANT DIRECTORY</div>
+        <h1>THE PARTICIPANT<br><span>DIRECTORY.</span></h1>
+        <p>
+            Daftar sekolah yang menjadi bagian dari perjalanan
+            GARUDAFEST. Sebuah ruang untuk mengenal keberagaman
+            pasukan dan semangat kompetisi dari berbagai daerah.
+        </p>
+    </div>
+</section>
+
+<main>
+<section class="container">
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalSchools">40</strong>
+            <span>PARTICIPATING SCHOOLS</span>
+        </div>
+        <div class="stat">
+            <strong id="totalTeams">57</strong>
+            <span>REGISTERED TEAMS</span>
+        </div>
+        <div class="stat">
+            <strong>01</strong>
+            <span>GARUDAFEST SEASON</span>
+        </div>
+    </div>
+</section>
+
+<section class="directory">
+    <div class="container">
+        <div class="directory-heading">
+            <div>
+                <div class="eyebrow">SEASON 01 · SCHOOL DIRECTORY</div>
+                <h2>MEET THE<br><span>PARTICIPANTS.</span></h2>
+            </div>
+            <p>
+                Telusuri daftar sekolah peserta GARUDAFEST Season 01.
+                Gunakan pencarian untuk menemukan sekolah tertentu
+                dan melihat jumlah tim yang mewakili sekolah tersebut.
+            </p>
+        </div>
+
+        <div class="search-area">
+            <input
+                type="search"
+                id="schoolSearch"
+                class="search-box"
+                placeholder="Cari nama sekolah..."
+                aria-label="Cari nama sekolah"
+            >
+        </div>
+
+        <div class="directory-info">
+            <span>MENAMPILKAN <strong id="resultCount">40</strong> SEKOLAH</span>
+            <span>DATA DIREKTORI · GARUDAFEST SEASON 01</span>
+        </div>
+
+        <div class="school-grid" id="schoolGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+            <strong>SCHOOL NOT FOUND.</strong>
+            Sekolah yang kamu cari tidak ditemukan.
+            Coba gunakan kata kunci lain.
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <img src="images/LOGO.png" alt="Logo PPI HSU">
+            <div>
+                <strong>GARUDAFEST</strong>
+                <span>THE SPIRIT OF EXCELLENCE</span>
+            </div>
+        </div>
+        <div class="footer-copy">
+            © <span id="currentYear"></span> GARUDAFEST.<br>
+            ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</footer>
+
+<script>
+const schools = [
+    ["SMPN 3 Murung Pudak",2],
+    ["MTSN 5 HSU",1],
+    ["MTSN 12 Tabalong",2],
+    ["MTSN 8 Tabalong",2],
+    ["MTSN 2 HSU",2],
+    ["MTS Ar-Raudlah Tanta",2],
+    ["MTS Darul Amin",1],
+    ["MTS Nurul Fajeri",1],
+    ["MTSN 1 Balangan",1],
+    ["SMPN 21 Banjarmasin",3],
+    ["SMPN 33 Banjarmasin",1],
+    ["SMPN 1 Tanjung",1],
+    ["MTSN 6 HSU",1],
+    ["MTS Hidayatullah MTP",2],
+    ["MTSN 11 HSS",1],
+    ["MTSN 1 HSS",2],
+    ["MTSN 10 HSS",1],
+    ["SMPN 5 Banjarmasin",2],
+    ["SMP IT Ihsanul Amal",1],
+    ["SMPN 4 Amuntai",1],
+    ["SMKN 1 Pugaan",2],
+    ["MAN 1 HSU",2],
+    ["MAN 3 HSU",2],
+    ["MAN 2 Balangan",1],
+    ["SMKN 2 Banjarmasin",1],
+    ["SMAN 1 Kandangan",1],
+    ["MAN 1 HST",2],
+    ["SMAN 1 Amuntai",1],
+    ["MAN 3 HSS",1],
+    ["MAN 1 Tapin",1],
+    ["Ma’mualimin",1],
+    ["MAN 1 Balangan",1],
+    ["SMA IUNS",1],
+    ["MAN 1 Tabalong",2],
+    ["SMKN 1 Murung Pudak",2],
+    ["SMAN 2 Kandangan",1],
+    ["MAN 2 HSU",1],
+    ["MAN 3 Tabalong",2],
+    ["SMKN 1 Amuntai",1],
+    ["SMKN 1 Paringin",1]
+];
+
+const schoolGrid = document.getElementById("schoolGrid");
+const searchInput = document.getElementById("schoolSearch");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+
+function renderSchools(keyword=""){
+    const filtered = schools.filter(school =>
+        school[0].toLowerCase().includes(keyword.toLowerCase())
+    );
+
+    schoolGrid.innerHTML = "";
+
+    filtered.forEach((school,index)=>{
+        const card = document.createElement("article");
+        card.className = "school-card";
+
+        const number = document.createElement("div");
+        number.className = "school-number";
+        number.textContent = String(schools.indexOf(school)+1).padStart(2,"0");
+
+        const name = document.createElement("div");
+        name.className = "school-name";
+        name.textContent = school[0];
+
+        const count = document.createElement("div");
+        count.className = "team-count";
+
+        const total = document.createElement("strong");
+        total.textContent = school[1];
+
+        const label = document.createElement("span");
+        label.textContent = "TIM";
+
+        count.append(total,label);
+        card.append(number,name,count);
+        schoolGrid.appendChild(card);
+    });
+
+    resultCount.textContent = filtered.length;
+    emptyState.style.display = filtered.length ? "none" : "block";
+}
+
+searchInput.addEventListener("input",()=>{
+    renderSchools(searchInput.value.trim());
+});
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+renderSchools();
+</script>
+
+</body>
+</html>
